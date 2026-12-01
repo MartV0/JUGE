@@ -23,18 +23,6 @@ MZ-SEARCH=
     /var/benchmarks/projects/maze_benchmarks/target/classes
   )
 }
-MZ-PATHS=
-{
-  src=/var/benchmarks/projects/maze_benchmarks/src/main/java
-  bin=/var/benchmarks/projects/maze_benchmarks/target/classes
-  classes=(
-    nl.uu.maze.benchmarks.ConvergingPaths
-  )
-
-  classpath=(
-    /var/benchmarks/projects/maze_benchmarks/target/classes
-  )
-}
 MZ-EXPR=
 {
   src=/var/benchmarks/projects/maze_benchmarks/src/main/java
@@ -47,36 +35,12 @@ MZ-EXPR=
     /var/benchmarks/projects/maze_benchmarks/target/classes
   )
 }
-MZ-MATRIX=
-{
-  src=/var/benchmarks/projects/maze_benchmarks/src/main/java
-  bin=/var/benchmarks/projects/maze_benchmarks/target/classes
-  classes=(
-    nl.uu.maze.benchmarks.MatrixAnalyzer
-  )
-
-  classpath=(
-    /var/benchmarks/projects/maze_benchmarks/target/classes
-  )
-}
 MZ-LOOPS=
 {
   src=/var/benchmarks/projects/maze_benchmarks/src/main/java
   bin=/var/benchmarks/projects/maze_benchmarks/target/classes
   classes=(
     nl.uu.maze.benchmarks.NestedLoops
-  )
-
-  classpath=(
-    /var/benchmarks/projects/maze_benchmarks/target/classes
-  )
-}
-MZ-SORT=
-{
-  src=/var/benchmarks/projects/maze_benchmarks/src/main/java
-  bin=/var/benchmarks/projects/maze_benchmarks/target/classes
-  classes=(
-    nl.uu.maze.benchmarks.QuickSort
   )
 
   classpath=(
@@ -101,18 +65,6 @@ MZ-BINTREE=
   bin=/var/benchmarks/projects/maze_benchmarks/target/classes
   classes=(
     nl.uu.maze.benchmarks.BinaryTree
-  )
-
-  classpath=(
-    /var/benchmarks/projects/maze_benchmarks/target/classes
-  )
-}
-MZ-BITWISE=
-{
-  src=/var/benchmarks/projects/maze_benchmarks/src/main/java
-  bin=/var/benchmarks/projects/maze_benchmarks/target/classes
-  classes=(
-    nl.uu.maze.benchmarks.BitwiseManipulator
   )
 
   classpath=(
@@ -155,36 +107,12 @@ MZ-DIJKSTRA=
     /var/benchmarks/projects/maze_benchmarks/target/classes
   )
 }
-MZ-GRAPH=
-{
-  src=/var/benchmarks/projects/maze_benchmarks/src/main/java
-  bin=/var/benchmarks/projects/maze_benchmarks/target/classes
-  classes=(
-    nl.uu.maze.benchmarks.GraphTraversal
-  )
-
-  classpath=(
-    /var/benchmarks/projects/maze_benchmarks/target/classes
-  )
-}
 MZ-HEAPSORT=
 {
   src=/var/benchmarks/projects/maze_benchmarks/src/main/java
   bin=/var/benchmarks/projects/maze_benchmarks/target/classes
   classes=(
     nl.uu.maze.benchmarks.HeapSort
-  )
-
-  classpath=(
-    /var/benchmarks/projects/maze_benchmarks/target/classes
-  )
-}
-MZ-INTUTILS=
-{
-  src=/var/benchmarks/projects/maze_benchmarks/src/main/java
-  bin=/var/benchmarks/projects/maze_benchmarks/target/classes
-  classes=(
-    nl.uu.maze.benchmarks.IntUtils
   )
 
   classpath=(
