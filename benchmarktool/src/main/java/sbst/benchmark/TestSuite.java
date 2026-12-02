@@ -108,6 +108,8 @@ public class TestSuite {
         List<String> testSrc = getTestSrcFiles(testCaseDir);
         List<String> classes = new ArrayList<String>();
         for (String clazz: task.getClassNames()) {
+            // Also add the full class name, as some tools don't use import statements
+            classes.add(clazz);
             String[] classSplit = clazz.split("\\.");
             classes.add(classSplit[classSplit.length-1]);
         }
@@ -121,7 +123,9 @@ public class TestSuite {
                 try {
                     while ((line = br.readLine()) != null) {
                         for (String clazz: classes) {
-                            if (line.contains(clazz + ".") || line.contains("new " + clazz + "(")) {
+                            if (line.contains(clazz + ".") || line.contains("new " + clazz + "(") ||
+                                // Kex uses the reflection api, also count this as an invocation
+                                line.contains("callMethod(klass,")) {
                                 invocations++;
                             }
                         }
