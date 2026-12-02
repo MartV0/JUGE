@@ -40,6 +40,10 @@ output() {
         echo "Extra columns already present in $transcript_file, skipping"
         return 0
     fi
+    if [[ -z "$(cat "$transcript_file" | head -2 | tail -1 | grep ",")" ]]; then
+        echo "No transcript values in $transcript_file, skipping"
+        return 0
+    fi
     # Add the extra columns to the end of the transcript file
     sed -i "1s/\$/,$header/" "$transcript_file"
     sed -i "2s/\$/,$values/" "$transcript_file"
