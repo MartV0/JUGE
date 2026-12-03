@@ -43,3 +43,7 @@ err.logs
 log.txt
 log_detailed.txt
 maze.log
+
+# script outputs
+scripts/out
+scripts/latex
