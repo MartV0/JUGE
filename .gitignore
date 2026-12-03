@@ -47,3 +47,4 @@ maze.log
 # script outputs
 scripts/out
 scripts/latex
+scripts/__pycache__/

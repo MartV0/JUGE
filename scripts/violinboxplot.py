@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-from tool_colors import TOOL_COLORS
+from settings import TOOL_COLORS
 
 
 # ============================================================
