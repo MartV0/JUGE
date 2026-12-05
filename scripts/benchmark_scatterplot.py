@@ -765,12 +765,13 @@ def plot(
 
     output_path = OUTPUT_FILE
 
-    try:
-        fig.savefig(output_path, format="pdf", bbox_inches="tight")
-    except Exception as exc:
-        print(f"Error saving plot to '{output_path}': {exc}")
-        plt.close(fig)
-        sys.exit(1)
+    if OUTPUT_FILE is not None:
+        try:
+            fig.savefig(output_path, format="pdf", bbox_inches="tight")
+        except Exception as exc:
+            print(f"Error saving plot to '{output_path}': {exc}")
+            plt.close(fig)
+            sys.exit(1)
 
     print(f"Plot saved to: {output_path}")
     if len(TOOLS) == 1:
