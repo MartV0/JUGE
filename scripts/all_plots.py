@@ -4,6 +4,7 @@ import os.path
 import benchmark_scatterplot
 import violinboxplot
 import grouped_boxplot
+import reverse_grouped_boxplot
 
 FIGURES_PATH = os.path.expanduser("~/Documents/utrecht/thesis/thesis/figures")
 csv_path = os.path.expanduser("~/Documents/utrecht/thesis/JUGE/tools/maze/results.csv")
@@ -153,3 +154,53 @@ if __name__ == "__main__":
                 SHOW_PLOT=False,
                 OUTPUT_FILE=f"{FIGURES_PATH}/scatter_mutkill_{tool}.pdf"
             )
+
+        reverse_grouped_boxplot.plot(
+            csv_file,
+            GROUPED_BY="tool",  # x-axis groups
+            SERIES="benchmark",  # one box color per value of this column
+            SELECTED_BENCHMARKS=["MZ-STRUTILS", "MZ-STRUTILSREF"],
+            VALUE="mutantsKillRatio",  # any numeric column in the CSV
+            Y_LABEL="Mutant kill ratio",
+            TITLE="Mutant kill ratio per benchmark and tool",
+            CHART_TYPE="bar",  # "box" or "bar"
+            BAR_AGGREGATE="mean",  # for bars: "mean" or "median"
+            BAR_ERROR="std",  # for bars: "std", "minmax" or None
+            OUTPUT_FILE=f"{FIGURES_PATH}/grouped_boxplot_icfg.pdf",
+            OUTPUT_DPI=100,
+            SAVE_PLOT=True,
+            SHOW_PLOT=False,
+        )
+        #
+        # for metric in ["testLines", "targetInvocationNumber", "testcaseNumber"]:
+        #     violinboxplot.plot(
+        #         csv_path,
+        #         ANALYSE_COLUMN=metric,
+        #         GROUP_COLUMN="tool",
+        #         PLOT_TITLE=None,
+        #         TITLE=False,
+        #         X_LABEL="Tool",
+        #         Y_LABEL=None,
+        #         FIGURE_SIZE=(8, 6),
+        #         VIOLIN_WIDTH=0.8,
+        #         BOX_WIDTH=0.2,
+        #         # LOG=True,
+        #         SHOW_OUTLIERS=True,
+        #         GRID=True,
+        #         SAVE_PLOT=True,
+        #         SHOW_PLOT=True,
+        #         OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_{metric}.pdf",
+        #         SHOW_MEAN=True,
+        #         TOOLS=[
+        #             "maze-BasisPath",
+        #             "maze-EdgePair",
+        #             "maze-Edge",
+        #             "maze-Node",
+        #             "maze-PrimePath",
+        #             # "maze-SGS",
+        #             # "maze-FOS+COS",
+        #             # "randoop",
+        #             "evosuite",
+        #             "kex",
+        #         ],
+        #     )

@@ -25,6 +25,7 @@ def plot(
     X_LABEL="Tool",
     Y_LABEL=None,
     FIGURE_SIZE=(8, 6),
+    LOG=False,
     # Violin settings
     VIOLIN_WIDTH=0.8,
     BANDWIDTH=None,  # None = automatic bandwidth,
@@ -39,6 +40,7 @@ def plot(
     OUTPUT_DPI=300,
     SHOW_MEAN=True,
     SHOW_PLOT=False,
+    TOOLS=[]
 ):
     # ============================================================
     # Load and validate data
@@ -82,7 +84,10 @@ def plot(
     # Validate tools and their colors
     # ============================================================
 
-    tools = df[GROUP_COLUMN].unique()
+    if TOOLS == []:
+        tools = df[GROUP_COLUMN].unique()
+    else:
+        tools = TOOLS
 
     unknown_tools = [tool for tool in tools if tool not in TOOL_COLORS]
 
@@ -99,7 +104,7 @@ def plot(
     positions = []
 
     for position, (tool, group) in enumerate(
-        df.groupby(GROUP_COLUMN, sort=False),
+        df[df[GROUP_COLUMN].isin(tools)].groupby(GROUP_COLUMN, sort=False),
         start=1,
     ):
         values = group[ANALYSE_COLUMN].to_numpy()
@@ -127,6 +132,9 @@ def plot(
 
         # KDE requires at least two distinct observations
         if len(values) >= 2 and len(np.unique(values)) >= 2:
+
+            if LOG:
+                ax.set_yscale("log")
 
             violin = ax.violinplot(
                 [values],
