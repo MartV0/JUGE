@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import sys
+from settings import LABELS_NAME
 
 
 def plot(
@@ -11,6 +12,7 @@ def plot(
     SELECTED_BENCHMARKS=["MZ-STRUTILS", "MZ-STRUTILSREF"],
     VALUE="mutantsKillRatio",  # any numeric column in the CSV
     Y_LABEL="Mutant kill ratio",
+    X_LABEL=None,
     TITLE="Mutant kill ratio per benchmark and tool",
     CHART_TYPE="bar",  # "box" or "bar"
     BAR_AGGREGATE="mean",  # for bars: "mean" or "median"
@@ -90,7 +92,10 @@ def plot(
 
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels(groups, rotation=45, ha="right")
+    Y_LABEL = Y_LABEL or LABELS_NAME[VALUE]
     ax.set_ylabel(Y_LABEL)
+    X_LABEL = X_LABEL or LABELS_NAME[GROUPED_BY]
+    ax.set_xlabel(X_LABEL)
     ax.set_title(TITLE)
     ax.legend(title=SERIES, loc="best")
     ax.grid(axis="y", alpha=0.3)

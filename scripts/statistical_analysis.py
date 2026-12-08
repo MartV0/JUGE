@@ -22,7 +22,7 @@ from scipy import stats
 # --------------------------------------------------------------------------- #
 # Settings
 # --------------------------------------------------------------------------- #
-METRIC = "mutantsKillRatio"          # column that is analysed
+METRIC = "generationTime"          # column that is analysed
 TOOL_COLUMN = "tool"                 # column that identifies the tool
 # Columns that together identify one block (one "subject") of the Friedman test.
 # Rows that share the same block values (e.g. different runs) are averaged.
@@ -31,18 +31,18 @@ TOOL_COLUMN = "tool"                 # column that identifies the tool
 BLOCK_COLUMNS = ["benchmark", "class"]
 # BLOCK_COLUMNS = ["benchmark", "class", "run"]
 TOOLS = None                         # e.g. ["maze-Edge", "maze-EdgePair"]; None = all tools
-TOOLS = [
-    "maze-BasisPath",
-    "maze-EdgePair",
-    "maze-Edge",
-    "maze-Node",
-    "maze-PrimePath",
-    # "maze-SGS",
-    # "maze-FOS+COS",
-    # "randoop",
-    # "evosuite",
-    # "kex",
-]
+# TOOLS = [
+#     "maze-BasisPath",
+#     "maze-EdgePair",
+#     "maze-Edge",
+#     "maze-Node",
+#     "maze-PrimePath",
+#     # "maze-SGS",
+#     # "maze-FOS+COS",
+#     # "randoop",
+#     # "evosuite",
+#     # "kex",
+# ]
 # TOOLS = [
 #     "maze-FOS+COS-SD",
 #     "maze-SGS-SD",
@@ -54,7 +54,7 @@ TOOLS = [
 #     # "kex",
 #     # "evosuite",
 # ]
-HIGHER_IS_BETTER = True              # True: rank 1 = highest metric value
+HIGHER_IS_BETTER = False              # True: rank 1 = highest metric value
 ALPHA = 0.05                         # significance level (significant p-values are bold)
 
 STAT_DECIMALS = 2                    # decimals for chi-squared

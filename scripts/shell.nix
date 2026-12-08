@@ -15,6 +15,7 @@ pkgs.mkShell {
         scipy
         scikit-posthocs
         adjusttext
+        seaborn
       ]
     ))
   ];

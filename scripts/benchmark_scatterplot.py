@@ -21,7 +21,7 @@ import pandas as pd
 from matplotlib.transforms import Bbox
 from matplotlib.lines import Line2D
 
-from settings import TOOL_COLORS
+from settings import TOOL_COLORS, LABELS_NAME
 
 
 # ============================================================
@@ -626,8 +626,8 @@ def plot(
         default_title = f"{Y_COLUMN} vs. {X_COLUMN} by tool"
 
     title = PLOT_TITLE or default_title
-    x_label = X_LABEL or X_COLUMN
-    y_label = Y_LABEL or Y_COLUMN
+    x_label = X_LABEL or LABELS_NAME[X_COLUMN] or X_COLUMN
+    y_label = Y_LABEL or LABELS_NAME[Y_COLUMN] or Y_COLUMN
 
     # Create either a standard plot or a two-panel broken-axis plot.
     if x_break_limits is not None:

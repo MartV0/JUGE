@@ -2,7 +2,7 @@ import sys
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from settings import TOOL_COLORS
+from settings import TOOL_COLORS, LABELS_NAME
 
 # ============================================================
 # Configuration
@@ -108,7 +108,7 @@ def plot(
 
     # Labels and title
     title = PLOT_TITLE or f"Mean {ANALYSE_COLUMN} per tool"
-    y_label = Y_LABEL or ANALYSE_COLUMN
+    y_label = Y_LABEL or LABELS_NAME[ANALYSE_COLUMN] or ANALYSE_COLUMN
 
     if TITLE:
         ax.set_title(title)
