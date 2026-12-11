@@ -466,6 +466,7 @@ def plot(
     SHOW_PLOT=False,
     OUTPUT_FILE="out/scatterplot.pdf",
     TOOL_COLORS=TOOL_COLORS,
+    OUTPUT_DPI=600
 ):
     if X_COLUMN == Y_COLUMN:
         print("Error: X_COLUMN and Y_COLUMN must be different columns.")
@@ -767,7 +768,7 @@ def plot(
 
     if OUTPUT_FILE is not None:
         try:
-            fig.savefig(output_path, format="pdf", bbox_inches="tight")
+            fig.savefig(output_path, bbox_inches="tight", dpi=OUTPUT_DPI)
         except Exception as exc:
             print(f"Error saving plot to '{output_path}': {exc}")
             plt.close(fig)

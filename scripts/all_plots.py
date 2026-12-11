@@ -8,8 +8,12 @@ import reverse_grouped_boxplot
 import settings
 
 FIGURES_PATH = os.path.expanduser("~/Documents/utrecht/thesis/thesis/figures")
+# FIGURES_PATH = os.path.expanduser("~/Documents/utrecht/thesis/defence/plots")
 csv_path = os.path.expanduser("~/Documents/utrecht/thesis/JUGE/tools/maze/results.csv")
 csv_file = csv_path
+file_extension = "pdf"
+# file_extension = "png"
+dpi = 300
 
 tool_label = settings.LABELS_NAME["tool"]
 
@@ -29,8 +33,9 @@ if __name__ == "__main__":
             SHOW_OUTLIERS=True,
             GRID=True,
             SAVE_PLOT=True,
-            OUTPUT_FILE=f"{FIGURES_PATH}/branch_coverage.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/branch_coverage.{file_extension}",
             SHOW_MEAN=True,
+            OUTPUT_DPI=dpi
         )
         violinboxplot.plot(
             csv_path,
@@ -49,9 +54,10 @@ if __name__ == "__main__":
             SHOW_OUTLIERS=True,
             GRID=True,
             SAVE_PLOT=True,
-            OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_coveredRatio.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_coveredRatio.{file_extension}",
             SHOW_MEAN=True,
             # SHOW_PLOT=True
+            OUTPUT_DPI=dpi
         )
 
         benchmark_scatterplot.plot(
@@ -69,7 +75,8 @@ if __name__ == "__main__":
             SHOW_LABEL_CONNECTORS=True,  # Draw a short connector only for moved labels.
             GRID=True,
             SHOW_PLOT=False,
-            OUTPUT_FILE=f"{FIGURES_PATH}/edge_conditionsCoverage_vs_coveredRatio.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/edge_conditionsCoverage_vs_coveredRatio.{file_extension}",
+            OUTPUT_DPI=dpi
         )
 
         violinboxplot.plot(
@@ -89,9 +96,10 @@ if __name__ == "__main__":
             SHOW_OUTLIERS=True,
             GRID=True,
             SAVE_PLOT=True,
-            OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_coveredRatio.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_coveredRatio.{file_extension}",
             SHOW_MEAN=True,
             # SHOW_PLOT=True
+            OUTPUT_DPI=dpi
         )
 
         grouped_boxplot.plot(
@@ -114,12 +122,13 @@ if __name__ == "__main__":
             BENCHMARKS=["MZ-STRUTILS", "MZ-STRUTILSREF", "MZ-COMPONENTS"],
             VALUE="conditionsCoverageRatio",  # any numeric column in the CSV
             Y_LABEL="Branch coverage ratio (%)",
-            TITLE="Branch coverage ratio per benchmark and tool",
+            TITLE=None,
             CHART_TYPE="bar",  # "box" or "bar"
             BAR_AGGREGATE="mean",  # for bars: "mean" or "median"
             BAR_ERROR="std",  # for bars: "std", "minmax" or None
             SAVE_PLOT=True,
-            OUTPUT_FILE=f"{FIGURES_PATH}/basis_outliers_grouped_barchart.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/basis_outliers_grouped_barchart.{file_extension}",
+            OUTPUT_DPI=dpi
         )
 
         violinboxplot.plot(
@@ -136,9 +145,10 @@ if __name__ == "__main__":
             SHOW_OUTLIERS=True,
             GRID=True,
             SAVE_PLOT=True,
-            OUTPUT_FILE=f"{FIGURES_PATH}/mutationkill_violin.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/mutationkill_violin.{file_extension}",
             SHOW_MEAN=True,
             # SHOW_PLOT=True
+            OUTPUT_DPI=dpi
         )
 
         for tool in [
@@ -162,7 +172,8 @@ if __name__ == "__main__":
                 SHOW_LABEL_CONNECTORS=True,  # Draw a short connector only for moved labels.
                 GRID=True,
                 SHOW_PLOT=False,
-                OUTPUT_FILE=f"{FIGURES_PATH}/scatter_mutkill_{tool[0]}.pdf",
+                OUTPUT_FILE=f"{FIGURES_PATH}/scatter_mutkill_{tool[0]}.{file_extension}",
+                OUTPUT_DPI=dpi
             )
 
         reverse_grouped_boxplot.plot(
@@ -176,7 +187,7 @@ if __name__ == "__main__":
             CHART_TYPE="bar",  # "box" or "bar"
             BAR_AGGREGATE="mean",  # for bars: "mean" or "median"
             BAR_ERROR="std",  # for bars: "std", "minmax" or None
-            OUTPUT_FILE=f"{FIGURES_PATH}/grouped_boxplot_icfg.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/grouped_boxplot_icfg.{file_extension}",
             OUTPUT_DPI=100,
             SAVE_PLOT=True,
             SHOW_PLOT=False,
@@ -199,7 +210,7 @@ if __name__ == "__main__":
         #         GRID=True,
         #         SAVE_PLOT=True,
         #         SHOW_PLOT=True,
-        #         OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_{metric}.pdf",
+        #         OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_{metric}.{file_extension}",
         #         SHOW_MEAN=True,
         #         TOOLS=[
         #             "maze-BasisPath",
@@ -232,9 +243,10 @@ if __name__ == "__main__":
             SHOW_OUTLIERS=True,
             GRID=True,
             SAVE_PLOT=True,
-            OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_generationTime.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/violinboxplot_generationTime.{file_extension}",
             SHOW_MEAN=True,
             SHOW_PLOT=False,
+            OUTPUT_DPI=dpi
         )
 
         benchmark_scatterplot.plot(
@@ -252,7 +264,8 @@ if __name__ == "__main__":
             SHOW_LABEL_CONNECTORS=True,  # Draw a short connector only for moved labels.
             GRID=True,
             SHOW_PLOT=False,
-            OUTPUT_FILE=f"{FIGURES_PATH}/prime_targets_scatter.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/prime_targets_scatter.{file_extension}",
+            OUTPUT_DPI=dpi
         )
 
         benchmark_scatterplot.plot(
@@ -274,5 +287,24 @@ if __name__ == "__main__":
             SHOW_LABEL_CONNECTORS=False,  # Draw a short connector only for moved labels.
             GRID=True,
             SHOW_PLOT=False,
-            OUTPUT_FILE=f"{FIGURES_PATH}/others_targets_scatter.pdf",
+            OUTPUT_FILE=f"{FIGURES_PATH}/others_targets_scatter.{file_extension}",
+            OUTPUT_DPI=dpi
         )
+
+    benchmark_scatterplot.plot(
+        csv_path,
+        TOOLS=["maze-PrimePath"],
+        X_COLUMN="testLines",
+        Y_COLUMN="coveredRatio",
+        ANNOTATE_POINTS=True,
+        PLOT_TITLE=f"Prime path coverage vs loc",  # None = generate a title automatically
+        TITLE=True,
+        X_LABEL=None,  # None = use X_COLUMN
+        Y_LABEL="Prime path coverage (%)",  # None = use Y_COLUMN
+        FIGURE_SIZE=(7, 5),
+        SHOW_LABEL_CONNECTORS=True,  # Draw a short connector only for moved labels.
+        GRID=True,
+        SHOW_PLOT=False,
+        OUTPUT_FILE=f"out/scatter_mutkill_prime.{file_extension}",
+        OUTPUT_DPI=dpi
+    )
