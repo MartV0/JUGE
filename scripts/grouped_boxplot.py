@@ -32,6 +32,7 @@ def plot(
     BAR_ERROR="std",  # for bars: "std", "minmax" or None
     OUTPUT_DPI=300,
     SAVE_PLOT=True,
+    FIG_SIZE=None,
     OUTPUT_FILE="out/grouped_barchart.pdf",
 ):
     df = pd.read_csv(csv_file)
@@ -56,8 +57,10 @@ def plot(
     group_width = 0.8
     box_width = group_width / n_series
 
+    if not FIG_SIZE:
+        FIG_SIZE = (max(8, 1.2 * len(groups) * n_series / 2), 5)
     fig, ax = plt.subplots(
-        figsize=(max(8, 1.2 * len(groups) * n_series / 2), 5), layout="constrained"
+        figsize=(FIG_SIZE), layout="constrained"
     )
 
     for s_idx, s in enumerate(series):

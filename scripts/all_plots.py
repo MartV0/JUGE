@@ -126,6 +126,7 @@ if __name__ == "__main__":
             CHART_TYPE="bar",  # "box" or "bar"
             BAR_AGGREGATE="mean",  # for bars: "mean" or "median"
             BAR_ERROR="std",  # for bars: "std", "minmax" or None
+            FIG_SIZE=(8, 4),
             SAVE_PLOT=True,
             OUTPUT_FILE=f"{FIGURES_PATH}/basis_outliers_grouped_barchart.{file_extension}",
             OUTPUT_DPI=dpi
