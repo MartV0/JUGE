@@ -6,13 +6,34 @@ A set of classes is provided for benchmarking. They are located in the [`benchma
 Instructions on how to replicate the benchmarks are provided below.
 Instructions to run a single benchmark are also provided, in case you want to test the tool with a different configuration, different search strategies, or on a different set of benchmarks.
 
-Included in this benchmark framework are several other Java testing tools which you can run for comparison: Randoop, T3, Evosuite, and Kex. Randoom and T3 are random testing tools. Evosuite uses search algorithms (evolutionary and local search). Kex uses symb olic execution. **Note:** their deployment can be found in the directory [tools](./tools). Each tool's sub-directory there (e.g. maze, or randoop) contains the binary of the tool along with an implementation of the tool-side of JUGE benchmarking protocol. If you are curious how this protocol is implemented, you can check the source code in the directory `toolname_runtool`. The implementation would call the tool executable, passing to it some configuration; so it is also the place to inspect what the exact configuration used on each tool.
+Included in this benchmark framework are several other Java testing tools which you can run for comparison: Randoop, T3, Evosuite, and Kex. Randoom and T3 are random testing tools. Evosuite uses search algorithms (evolutionary and local search). Kex uses symbolic execution. **Note:** their deployment can be found in the directory [tools](./tools). Each tool's sub-directory there (e.g. maze, or randoop) contains the binary of the tool along with an implementation of the tool-side of JUGE benchmarking protocol. If you are curious how this protocol is implemented, you can check the source code in the directory `toolname_runtool`. The implementation would call the tool executable, passing to it some configuration; so it is also the place to inspect what the exact configuration used on each tool.
 
 
 ## Prerequisites
 
 - Docker installed on your machine
 - Docker daemon running
+
+## Replacing MAZE version
+
+To update the version of MAZE included in this repo, you should compile maze
+with the following command:
+
+```bash
+mvn clean package -Dcompile.excludes="nl/uu/maze/benchmarks/**"
+```
+
+The extra argument excludes the benchmarks from the compilation, which is needed
+because otherwise JUGE gets confused about which benchmark class to pick,
+because the benchmarks are also included in this repo separately.
+This confusion can cause certain metrics to be reported incorrectly,
+the mutation kill rate and mutation coverage rate will be reported as the same values
+for example.
+
+The resulting jar should be copied to `tools/maze/lib` (command assumes MAZE and JUGE are located in the same directory):
+```bash
+mv target/maze-1.0-jar-with-dependencies.jar ../JUGE/tools/maze/lib/maze.jar
+```
 
 ## Replicating MAZE benchmarking
 
@@ -47,23 +68,29 @@ To replicate the benchmarking of MAZE, follow these steps:
    10 runs will be performed for each search strategy, and the results will be stored in a folder named `results_maze_<time-budget-seconds>`.
    The search strategies are:
 
-   - Symbolic-driven DFS
-   - Symbolic-driven BFS
+   - Symbolic-driven PrimePath
+   - Symbolic-driven EdgePair
+   - Symbolic-driven Edge
+   - Symbolic-driven Node
+   - Symbolic-driven BasisPath
    - Symbolic-driven SGS
-   - Symbolic-driven RPS+COS
-   - Symbolic-driven FOS
    - Symbolic-driven FOS+COS
 
    We used 10s and 60s time budget.
 
-5. After the benchmarks are completed, you can compute the final scores:
+5. After the benchmarks are completed, you can generate the final csv file:
    ```sh
    contest_transcript_single.sh ./
+   ```
+
+   Optionally you can also generate SBFT competition scores for all strategies.
+
+   ```sh
    score.sh results.csv ./score
    ```
    This will create a score folder with the results of the benchmarks, including the Friedman test results, p-values, scores, and rankings.
-   If in the previous step you ran the benchmarks with 10s and 60s time budgets, the resulting scores should correspond to the ones we obtained in our benchmarking.
-   Additional metrics and plots used in the evaluation are all derived from the raw data in the `results.csv` file, or from results from a subset of strategies.
+   If in the previous step you ran the benchmarks with 60s time budgets, the resulting scores should correspond to the ones we obtained in our benchmarking.
+   Metrics and plots used in the evaluation are all derived from the raw data in the `results.csv` file.
 
 For further instructions on how to run benchmarks using different MAZE configurations, or different benchmark sets, see the next section.
 
@@ -129,7 +156,9 @@ The above instruction will run the benchmarking for various MAZE strategies. If 
 This benchmarking framework is designed to benchmark any Java unit test generation tool, not just MAZE.
 As already mentioned, you can run benchmarks for other tools by changing the volume path in the `docker run` command to the tool folder you want to benchmark. The following other tools are already packaged within this framework: Randoop, T3, EvoSuite, and Kex. They were used in our benchmarking. For convenience, a `run_benchmarks.sh` script is provided in the `tools` folder for EvoSuite, Randoop, and Kex, which runs the tool (generates tests) and compute the metrics in one go.
 
-Specific note for Kex: while the `run_benchmarks.sh` script accepts a time budget as an argument, the Kex tool itself requires the time budget to be set in the [`kex.ini`](/tools/kex/lib/kex-0.0.11/kex.ini) file (the `timeLimit` property in the concolic section, on line 110), so make sure to update that file with the time budget you want to use before running the benchmarks.
+Two specific notes for Kex: 
+- while the `run_benchmarks.sh` script accepts a time budget as an argument, the Kex tool itself requires the time budget to be set in the [`kex.ini`](/tools/kex/lib/kex-0.0.11/kex.ini) file (the `timeLimit` property in the concolic section, on line 110), so make sure to update that file with the time budget you want to use before running the benchmarks.
+- Unlike the other tools the Kex .jar is not included in this repo and thus has to be compiled manually! Instructions for this can be found in the [Kex README.md](../tools/kex/lib/kex-0.0.11/README.md)
 
 **What if I want to add other tools?** Other tools can be benchmarked by implementing JUGE runtool-protocol. See JUGE; see JUGE [./README.md](docs/USERGUIDE.md) for the user guide and [./DEVELOPERS.md](docs/CONTRIBUTORGUIDE.md) for the contributor guide.
 
@@ -151,5 +180,19 @@ The following changes were made to the JUGE framework to support the Maze tool:
 - Added a runtool implementation for Kex according to the format required by the JUGE framework.
 - Added a runtool implementation for T3 according to the format required by the JUGE framework.
 - Other minor changes to fix issues with the framework or make things easier to use.
+
+Additionally we added to additional metrics to be collected:
+- *targetInvocationNumber:* counts the amount of times test cases call the target class.
+- *testLines:* total lines of code in test classes
+
+We also added some (basis) path strategy specific metrics:
+- *targets:* number of target paths/ number linearly independent paths required for coverage
+- *infeasible:* number of infeasible paths detected by the path strategy, only works if feasibility checking is turned on, however this was turned off in the used of MAZE
+- *uncovered:* number of uncovered targets
+- *covered:* number of covered targets
+- *coveredRatio:* percentage of covered targets
+- *undiscovered:* path strategy specific, number of targets that were undiscovered
+- *lastCoverageTime:* latest time the strategy was able to achieve new coverage
+- *totalTime:* total time spend running maze
 
 The benchmark subjects were added in the `benchmarks_maze` directory, see the [README](/infrastructure/benchmarks_maze/README.md) in that directory for details. If you want to put in other subjects, keep in mind that they should be compiled in Java-8 so they can be instrumented by Jacoco for coverage measurement and targetted by PIT for mutation test. Possibly some higher version of Java would also work (to compile the subjects), I haven't checked. In general, keep in mind what the requirement of Jacoco, PIT, and the testing tools you use for comparison with regards to the needed Java version.
